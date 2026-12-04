@@ -14,3 +14,4 @@ FauxSerial Serial;
 unsigned long (*mockPulseHook)(int, int) = nullptr;
 unsigned long mockMicrosExtra = 0;
 std::string mockSerialEntree;
+int (*mockAnalogHook)(int) = nullptr;

@@ -20,3 +20,9 @@ int mockWireNbEcritures = 0;
 #include "DallasTemperature.h"
 float mockDsTemperature = 20.0;
 int mockDsNbRequetes = 0;
+float mockDsTemperature2 = 20.0;
+int mockDsNbSondes = 1;
+#include "Adafruit_BMP280.h"
+bool mockBmpPresent = true;
+float mockBmpPressionPa = 101325.0;
+float mockBmpTemperature = 20.0;

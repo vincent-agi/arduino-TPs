@@ -48,7 +48,8 @@ extern int mockAnalogWrite[MOCK_NB_BROCHES]; // dernière valeur PWM         // 
 inline void pinMode(int broche, int mode) { mockModeBroche[broche] = mode; }
 inline void digitalWrite(int broche, int niveau) { mockEtatBroche[broche] = niveau; }
 inline int digitalRead(int broche) { return mockEtatBroche[broche]; }
-inline int analogRead(int broche) { return mockEtatBroche[broche]; }
+extern int (*mockAnalogHook)(int broche);   // si défini : génère le signal analogique (sinusoïde, bruit...)
+inline int analogRead(int broche) { if (mockAnalogHook) return mockAnalogHook(broche); return mockEtatBroche[broche]; }
 inline void analogWrite(int broche, int valeur) { mockAnalogWrite[broche] = valeur; }
 extern unsigned long (*mockPulseHook)(int broche, int niveau);   // si défini : calcule la durée selon l'état des broches
 inline unsigned long pulseIn(int broche, int niveau, unsigned long = 1000000UL) {
