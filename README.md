@@ -31,6 +31,25 @@ Chaque TP contient une fiche pédagogique (`README.md`) et un programme comment�
 | 23 | [Cardio-fréquencemètre](23-cardio-frequencemetre/) | Uno / MKR | SVT (cœur, effort) / Maths |
 | 24 | [Simulateur de phases de la Lune](24-simulateur-phases-lune/) | Uno | Astronomie / Maths (angles) / marées |
 | 25 | [Machine à chiffrer de Jules César](25-machine-chiffrement-cesar/) | Uno | Maths (calcul littéral) / Techno (ASCII) / Histoire |
+| 26 | [Pluviomètre à bascule](26-pluviometre-bascule/) | Uno | SVT (cycle de l'eau) / Maths (aires, volumes) |
+| 27 | [Alerte « Rentre le linge ! »](27-alerte-pluie/) | Uno | SVT (météo) / Physique (conductivité) |
+| 28 | [Qualité de l'air de la classe](28-qualite-air-classe/) | Uno | SVT (respiration, santé) / EMC |
+| 29 | [Anémomètre à coupelles](29-anemometre-coupelles/) | Uno | Physique (vitesse) / Maths / météo (Beaufort) |
+| 30 | [Girouette à 8 directions](30-girouette-8-directions/) | Uno | Géographie (points cardinaux) / Maths (angles) |
+| 31 | [Expérience d'Ératosthène](31-eratosthene-circonference-terre/) | Uno | Maths (trigonométrie) / Histoire / Astronomie |
+| 32 | [Noir contre blanc : l'albédo](32-albedo-noir-blanc/) | Uno | Physique (lumière, chaleur) / SVT (climat) |
+| 33 | [Hauteur d'un arbre (clinomètre)](33-hauteur-arbre-clinometre/) | Uno | Maths (trigonométrie) / Physique |
+| 34 | [Indice de chaleur et canicule](34-indice-chaleur-canicule/) | Uno | SVT (thermorégulation) / Maths |
+| 35 | [Calorimètre : quel métal ?](35-calorimetre-chaleur-massique/) | Uno | Physique-Chimie (énergie thermique) / Maths |
+| 36 | [Sel de déneigement (cryoscopie)](36-sel-deneigement-cryoscopie/) | Uno | Chimie (solutions) / Maths |
+| 37 | [Détecteur de gel et de verglas](37-detecteur-gel-verglas/) | Uno | Physique (condensation) / sécurité routière |
+| 38 | [Baromètre prévisionniste](38-barometre-prevision/) | Uno | Physique (pression) / SVT (météo) |
+| 39 | [Podomètre de la sortie](39-podometre-sortie/) | Uno | Maths (proportionnalité) / EPS / SVT |
+| 40 | [Qualité de l'eau d'une mare](40-qualite-eau-mare/) | Uno | SVT (écosystèmes) / Chimie |
+| 41 | [Radar de vitesse à 2 barrières](41-radar-vitesse-barrieres/) | Uno | Physique (vitesse) / EPS |
+| 42 | [Pendule de Galilée](42-pendule-galilee-g/) | Uno | Physique (pesanteur) / Maths / Histoire |
+| 43 | [Sonomètre (décibels)](43-sonometre-dB/) | Uno | Physique (son) / SVT (audition) / Maths (log) |
+| 44 | [Chasseur de gaspillage d'énergie](44-chasseur-gaspillage-energie/) | Uno | EMC / Maths (énergie) |
 
 ## Tests automatiques
 
@@ -43,10 +62,21 @@ make test-05     # un seul TP (par son numéro)
 
 Ces tests vérifient la logique (calculs, états, seuils, écran, capteurs simulés). Ils ne remplacent pas un essai sur le vrai matériel (câblage, calibration, bibliothèques).
 
+## Idées selon le lieu et la météo
+
+- **Pluie, temps gris / en classe** : 26, 27, 28, 35, 36, 40 (en intérieur avec l'animateur), 44
+- **Vent** : 29, 30
+- **Plein soleil / cour** : 31, 32, 33, 34, 41, 42
+- **Froid, gel, neige** : 36, 37, 38
+- **Sortie nature (forêt, mare, montagne)** : 33, 38, 39, 40
+- **Gymnase / récré** : 39, 41, 42, 43
+
 ## Compilation
 
-Chaque `src/main.ino` se compile avec `arduino-cli` (carte `arduino:avr:uno`). Bibliothèques utilisées selon les TP : `LiquidCrystal I2C`, `Servo`, `DHT sensor library` (+ `Adafruit Unified Sensor`), `OneWire`, `DallasTemperature`. Le TP 03 vise la **MKR WiFi 1010** (`arduino:samd` + `ArduinoIoTCloud`).
+Tout s'installe avec `scripts/install-deps.sh` (la liste, avec le **pourquoi** de chaque dépendance, est dans [`docs/INSTALLATION.md`](docs/INSTALLATION.md)) ; `scripts/compile-all.sh` compile tous les TP. Chaque `src/main.ino` se compile avec `arduino-cli` (carte `arduino:avr:uno`). Bibliothèques utilisées selon les TP : `LiquidCrystal I2C`, `Servo`, `DHT sensor library` (+ `Adafruit Unified Sensor`), `OneWire`, `DallasTemperature`, `Adafruit BMP280 Library` (+ `Adafruit BusIO`). Le TP 03 vise la **MKR WiFi 1010** (`arduino:samd` + `ArduinoIoTCloud`).
 
 ```bash
-arduino-cli lib install "LiquidCrystal I2C" Servo OneWire DallasTemperature "DHT sensor library"
+scripts/install-deps.sh          # installe cartes et bibliothèques (Uno)
+scripts/install-deps.sh --mkr    # + MKR WiFi 1010 / Arduino IoT Cloud (TP 03)
+scripts/compile-all.sh           # compile tous les TP (ou : scripts/compile-all.sh 25 38)
 ```
