@@ -80,3 +80,11 @@ scripts/install-deps.sh          # installe cartes et bibliothèques (Uno)
 scripts/install-deps.sh --mkr    # + MKR WiFi 1010 / Arduino IoT Cloud (TP 03)
 scripts/compile-all.sh           # compile tous les TP (ou : scripts/compile-all.sh 25 38)
 ```
+
+Pour faire des schémas :
+
+- [tinkercad.com](tinkercad.com)
+- [wokwi.com](wokwi.com)
+- [cirkitdesigner.com](cirkitdesigner.com)
+- [vittascience.com](vittascience.com)
+- [circuito.io](circuito.io) : Alternative française de l'éducation nationale.
