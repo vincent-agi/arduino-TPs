@@ -34,7 +34,7 @@ static void experience(double tEau, double tMetal, double cMetal) {
   temp(tEau); valider();                                // étape 1
   temp(tMetal); valider();                              // étape 2
   double teq = equilibre(tEau, tMetal, cMetal);
-  temp(tEau + 1.0); temp((tEau + teq) / 2); temp(teq);  // l'eau chauffe
+  temp(tEau + 0.3 * (teq - tEau)); temp(tEau + 0.7 * (teq - tEau)); temp(teq);  // l'eau chauffe progressivement
   temp(teq - 0.1); temp(teq - 0.2);                     // puis refroidit très légèrement (pertes)
   valider();                                            // étape 3
 }
@@ -79,7 +79,6 @@ static void test_autresMetaux() {
   Cas cas[] = {{450, 1}, {385, 2}, {228, 3}, {129, 4}};
   for (auto& k : cas) {
     experience(21.0, 95.0, k.c);
-    printf("[dbg] c attendu %.0f -> %.1f valide=%d\n", k.c, chaleurMassique, resultatValide);
     VERIFIER(resultatValide && metalLePlusProche(chaleurMassique) == k.attendu, "bon metal identifie");
   }
 }
