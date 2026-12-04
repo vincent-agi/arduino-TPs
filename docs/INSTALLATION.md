@@ -29,7 +29,7 @@ Seule la **compilation réelle** (`scripts/compile-all.sh`) a besoin de ce qui s
 
 | Bibliothèque | TP concernés | Pourquoi |
 |---|---|---|
-| `LiquidCrystal I2C` | 05, 08, 09, 11, 12, 15, 16, 17, 20, 22, 23, 24, 25 et la plupart des suivants | piloter l'écran LCD 16×2 via le bus I2C (2 fils seulement : SDA, SCL). |
+| `LiquidCrystal I2C` | 05, 08, 09, 11, 12, 15, 16, 17, 20, 22, 23, 24, 25 et 26 à 44 (sauf 27 et 37 pour les écrans sans LCD : 27 n'en a pas) | piloter l'écran LCD 16×2 via le bus I2C (2 fils seulement : SDA, SCL). |
 | `Servo` | 12, 19 | piloter un servomoteur SG90. N'est **pas** incluse dans le cœur `arduino:avr` : l'IDE graphique la fournit, `arduino-cli` non. |
 | `DHT sensor library` | 03, 34, 37 | lire le capteur de température/humidité DHT11/DHT22. |
 | `Adafruit Unified Sensor` | 03, 34, 37 | dépendance obligatoire de la bibliothèque DHT. |
@@ -40,7 +40,7 @@ Seule la **compilation réelle** (`scripts/compile-all.sh`) a besoin de ce qui s
 | `ArduinoIoTCloud` | 03 (`--mkr`) | connexion à Arduino IoT Cloud. |
 | `Arduino_ConnectionHandler` | 03 (`--mkr`) | gestion du Wi-Fi pour Arduino IoT Cloud. |
 
-**Sans bibliothèque (volontairement)** : MPU-6050 (TP 10, 33, 39, via `Wire`), Pulse Sensor (TP 23), MAX4466 (TP 43), capteurs analogiques (LDR, MQ, UV, turbidité…), capteurs Hall / reed / infrarouges (TP 26, 29, 30, 41, 42). On lit les registres ou les broches directement, avec des commentaires : c'est plus pédagogique et il n'y a rien à installer.
+**Sans bibliothèque (volontairement)** : MPU-6050 (TP 10, 33, 39, via `Wire`), Pulse Sensor (TP 23), MAX4466 (TP 43), capteurs analogiques (LDR, MQ, UV, turbidité…), capteurs Hall / reed / infrarouges / PIR (TP 26, 29, 30, 41, 42, 44), potentiomètres, boutons et LED. On lit les registres ou les broches directement, avec des commentaires : c'est plus pédagogique et il n'y a rien à installer.
 
 ## Historique des installations faites sur cette machine
 
@@ -48,7 +48,7 @@ Seule la **compilation réelle** (`scripts/compile-all.sh`) a besoin de ce qui s
 |---|---|---|
 | 2026-12 | `arduino:avr`, `LiquidCrystal I2C`, `DHT sensor library`, `Adafruit Unified Sensor`, `OneWire`, `DallasTemperature` | compiler les TP 01 à 25 |
 | 2026-12 | `Servo` | `Servo.h` introuvable pour les TP 12 et 19 |
-| 2026-12 | `Adafruit BMP280 Library`, `Adafruit BusIO` | TP 38 (baromètre) |
+| 2026-12 | `Adafruit BMP280 Library`, `Adafruit BusIO` | TP 38 (baromètre) : installés par `arduino-cli lib install "Adafruit BMP280 Library"` (BusIO vient en dépendance) |
 | — | `arduino:samd`, `ArduinoIoTCloud`, `Arduino_ConnectionHandler` | **non installés** (demande explicite : TP 03 non compilé). Disponibles via `--mkr`. |
 
 ## Quand on ajoute un TP qui demande une nouvelle bibliothèque
