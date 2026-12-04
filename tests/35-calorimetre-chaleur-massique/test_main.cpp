@@ -53,13 +53,13 @@ static void test_calculs() {
 static void test_setup() {
   reinit();
   VERIFIER(mockModeBroche[PIN_BOUTON] == INPUT_PULLUP, "bouton");
-  VERIFIER(ecran.lignes[0].find("1)Eau froide [OK]") == 0 || ecran.lignes[0].find("1)Eau froide [OK") == 0, "etape 1");
+  VERIFIER(ecran.lignes[0].find("1.Eau froide OK") == 0, "etape 1");
   VERIFIER(ecran.lignes[1].find("T=20.0 C") == 0, "temperature en direct");
 }
 static void test_etapesEnDirect() {
   reinit(); temp(19.4); valider();
   VERIFIER(etape == ETAPE_METAL_CHAUD && PROCHE(tempEauFroide, 19.4, 0.01), "etape 2 : eau froide notee");
-  VERIFIER(ecran.lignes[0].find("2)Metal chaud") == 0, "ecran etape 2");
+  VERIFIER(ecran.lignes[0].find("2.Metal chaud") == 0, "ecran etape 2");
   temp(88.5); valider();
   VERIFIER(etape == ETAPE_EQUILIBRE && PROCHE(tempMetalChaud, 88.5, 0.01), "etape 3 : metal chaud note");
   temp(22.0); temp(23.4); temp(23.1);

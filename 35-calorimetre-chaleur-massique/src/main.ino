@@ -124,15 +124,15 @@ void afficherEcran() {
   char texte[24];
   if (!sondePresente) { ecrireLigne(0, "Sonde absente"); ecrireLigne(1, "Verifie le cable"); return; }
   if (etape == ETAPE_EAU_FROIDE) {
-    ecrireLigne(0, "1)Eau froide [OK]");
+    ecrireLigne(0, "1.Eau froide OK");
     ecrireTemperature(texte, sizeof(texte), "T=", temperatureActuelle);
     ecrireLigne(1, texte);
   } else if (etape == ETAPE_METAL_CHAUD) {
-    ecrireLigne(0, "2)Metal chaud[OK]");
+    ecrireLigne(0, "2.Metal chaud OK");
     ecrireTemperature(texte, sizeof(texte), "T=", temperatureActuelle);
     ecrireLigne(1, texte);
   } else if (etape == ETAPE_EQUILIBRE) {
-    ecrireLigne(0, "3)Equilibre [OK]");
+    ecrireLigne(0, "3.Equilibre OK");
     int dix = (int)(temperatureActuelle * 10 + 0.5), maxDix = (int)(tempMax * 10 + 0.5);
     if (tempMax < -50.0) snprintf(texte, sizeof(texte), "%d.%d  max --", dix / 10, dix % 10);
     else snprintf(texte, sizeof(texte), "%d.%d  max %d.%d", dix / 10, dix % 10, maxDix / 10, maxDix % 10);

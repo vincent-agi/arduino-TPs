@@ -22,9 +22,9 @@ Chauffe un morceau de métal dans de l'eau chaude, puis plonge-le dans un verre 
 
 ## 3. Fonctionnement étape par étape
 
-1. **Initialisation / Attente** : écran `1)Eau froide [OK]` : la sonde est dans l'eau froide du calorimètre. Tu valides quand la température est stable.
-2. **Action** : `2)Metal chaud[OK]` : tu mets la sonde dans le **bain chaud** où le métal a chauffé 5 minutes. Tu valides.
-3. **Traitement** : `3)Equilibre [OK]` : tu sors le métal (avec une pince !), tu le plonges **vite** dans le calorimètre, tu y remets la sonde et tu remues doucement. L'Arduino suit la **température maximale** atteinte par l'eau. Quand elle ne monte plus, tu valides.
+1. **Initialisation / Attente** : écran `1.Eau froide OK` : la sonde est dans l'eau froide du calorimètre. Tu valides quand la température est stable.
+2. **Action** : `2.Metal chaud OK` : tu mets la sonde dans le **bain chaud** où le métal a chauffé 5 minutes. Tu valides.
+3. **Traitement** : `3.Equilibre OK` : tu sors le métal (avec une pince !), tu le plonges **vite** dans le calorimètre, tu y remets la sonde et tu remues doucement. L'Arduino suit la **température maximale** atteinte par l'eau. Quand elle ne monte plus, tu valides.
 4. **Résultat** : `c = m_eau × 4,18 × (T_éq − T_eau) ÷ (m_métal × (T_métal − T_éq))`. L'écran affiche `c=897 J/kg/C` et `~ Aluminium`. Le Moniteur Série détaille les énergies en joules.
 
 | Métal | Chaleur massique (J/kg/°C) |
