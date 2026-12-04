@@ -150,7 +150,7 @@ void afficherEcran() {
   snprintf(texte, sizeof(texte), "Sel: %d.%d g/L", dixiemes / 10, dixiemes % 10);
   ecrireLigne(0, texte);
   if (concentrationGParL > CONCENTRATION_MAX_FIABLE_G_PAR_L) {
-    ecrireLigne(1, "Hors plage fiable");
+    ecrireLigne(1, "Hors plage");
   } else {
     ecrireLigne(1, categorieEau(concentrationGParL));
   }

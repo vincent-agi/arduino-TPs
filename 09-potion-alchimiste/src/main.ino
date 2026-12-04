@@ -250,7 +250,7 @@ void setup() {
 
   ecran.init();
   ecran.backlight();
-  ecrireLigne(0, "Potion alchimiste");
+  ecrireLigne(0, "Potion alchimie");
   ecrireLigne(1, "Bouton = blanc");
   Serial.println("Appuie sur le bouton avec une feuille blanche sous le capteur pour calibrer.");
 }

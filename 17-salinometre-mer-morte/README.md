@@ -27,7 +27,7 @@ Plonge deux vis en acier dans un verre d'eau du robinet : l'écran affiche « Ea
 1. **Initialisation / Attente** : le courant est **coupé** (broche D7 à LOW). Toutes les 500 ms, une mesure démarre.
 2. **Action** : l'Arduino met **D7 à HIGH** (5 V) pendant 20 ms seulement, le temps de lire la tension du pont diviseur, puis remet **D7 à LOW** immédiatement. *Le courant ne passe dans l'eau que ~4 % du temps → pas d'électrolyse !*
 3. **Traitement** : tension → résistance de l'eau → conductance (mS) → conductivité (mS/cm, corrigée de la température) → **concentration (g/L)** `Cm ≈ 0,58 × conductivité`.
-4. **Résultat** : `Sel: 35.2 g/L` et `Eau de mer` sur l'écran. Au-delà de **60 g/L**, la relation n'est plus linéaire : l'écran affiche « Hors plage fiable ».
+4. **Résultat** : `Sel: 35.2 g/L` et `Eau de mer` sur l'écran. Au-delà de **60 g/L**, la relation n'est plus linéaire : l'écran affiche « Hors plage ».
 
 > 🔬 **Électrolyse** : un courant continu dans l'eau salée décompose l'eau (bulles d'hydrogène et d'oxygène) et **rouille** l'électrode reliée au +. Pour l'éviter, on n'alimente que pendant la mesure. On peut aussi inverser le sens du courant (défi bonus).
 
